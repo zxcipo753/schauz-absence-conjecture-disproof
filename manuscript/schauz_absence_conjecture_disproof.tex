@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,needspace,placeins}
+\linespread{1.025}
+\usepackage{booktabs,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\definecolor{inkblue}{HTML}{184F60}
+\definecolor{spoke}{HTML}{91501C}
+\definecolor{ordinary}{HTML}{657078}
+\hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  pdftitle={Disproof of Schauz's conjecture on absence indices and exact online edge coloring of Class 2 graphs},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Tournament scheduling, edge coloring and prescribed vertex colors},
+  pdfkeywords={absence index, online edge coloring, total coloring, kernel-perfect orientation}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\OL}{\mathrm{OL}}
+\newcommand{\Abs}{\chi^{t}}
+\newcommand{\On}{\chi^{t}_{\OL}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlist[enumerate]{itemsep=.25em,topsep=.35em,leftmargin=*}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Disproof of Schauz's conjecture on absence indices and exact online edge coloring of Class 2 graphs}
+\author{Qian Peng\thanks{Corresponding author.
+  \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}\\[-1pt]
+  {\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
+  \and Peiwei Wu\\[-1pt]
+  {\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Schauz conjectured that a tournament on a simple graph of maximum degree \(d\) can always be scheduled in \(d+2t\) rounds when each player announces at most \(t\) absences. For every \(t\ge1\) and every even \(d>2t\), we construct a \(d\)-regular, \(d\)-connected graph on \(2d+1\) vertices whose offline and online absence indices both equal \(d+2t+1\). The first example has nine vertices and needs seven rounds. A matching count gives the lower bound, and a kernel-perfect orientation of the line graph gives an online strategy attaining it. For every \(d\ge2t+2\) the equality also occurs on connected regular graphs of arbitrarily large girth. With one absence per player, we determine exactly how many prescribed vertex colors must change to admit a \((d+2)\)-total coloring. This distance is unbounded at each fixed odd degree \(d\ge7\). We also construct uniquely \(k\)-colorable graphs on which every optimal vertex partition obstructs such an extension.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Tournament scheduling, avoiding chromatic index, online edge coloring, kernel-perfect orientation, total coloring.}
+
+\section{The scheduling problem}
+
+Represent players by vertices of a graph \(G\) and games by edges. Each round must be a matching, so a \(q\)-round schedule is a proper edge coloring from \([q]=\{1,\ldots,q\}\). A simple graph of maximum degree \(d=\Delta(G)\) is of \emph{Class 2} if its chromatic index \(\chi'(G)\) equals \(d+1\). All our graphs are finite.
+
+Schauz~\cite{schauz} considered two ways of allowing absences. In the offline model an assignment \(c\) gives each vertex \(v\) a set \(c(v)\) of at most \(t\) positive integers. A game \(uv\) can use round \(i\) precisely when \(i\notin c(u)\cup c(v)\). If \(\chi'_c(G)\) denotes the least \(q\) admitting a proper edge coloring from these allowed rounds in \([q]\), the \emph{\(t\)-avoiding chromatic index} is
+\[
+                  \Abs(G)=\max_{c:\,|c(v)|\le t\ \forall v}\chi'_c(G).
+\]
+Absences outside \([q]\) are allowed. In the online model the absent set is revealed at the start of each round and may depend on earlier games. With remaining allowances \(b(v)\), a graph is completable in zero rounds precisely when it has no edges. For \(q>0\), completion means that for every \(U\subseteq\{v:b(v)>0\}\) the organizer can choose a matching \(M\) in \(G-U\) leaving \(G-M\) completable in \(q-1\) rounds with allowances \(b-\mathbf1_U\). The least such \(q\) for \(b\equiv t\) is the \emph{online \(t\)-avoiding chromatic index} \(\On(G)\). In particular, \(\Abs(G)\le\On(G)\).
+
+\Needspace{7\baselineskip}
+For each non-edgeless simple graph and positive integer \(t\), Schauz's Conjecture~2.1 predicts \(\Abs(G)=d+2t\). This is always a lower bound. A vertex of degree \(d\) can miss the first \(t\) rounds and all its neighbors the next \(t\), after which its \(d\) games are still to be played. Conjecture~3.2 predicts \(\On(G)=\chi'(G)+2t\) for every non-edgeless multigraph and \(t\ge0\). Again the right side is a lower bound. After \(\chi'(G)-1\) rounds of full attendance some \(uv\) is unplayed. Its two endpoints can now miss successive blocks of \(t\) rounds. The difference between the two conjectured values led Schauz to suggest a strict gap on simple Class~2 graphs \cite[eq.~(39)]{schauz}. We use the numbering of the arXiv version of~\cite{schauz}.
+
+For bipartite multigraphs Schauz proved both formulas \cite[Theorems 2.4 and 3.4]{schauz}, using bipartite list edge coloring and its online counterpart \cite{galvin,paint}. A natural next case is a graph that becomes bipartite on deletion of one vertex. Plantholt and Tipnis \cite[Theorem 8]{plantholt} bounded its list chromatic index by the maximum degree plus the maximum edge multiplicity. For simple graphs this leaves one round between the offline upper bound and the conjecture. We show how a single vertex can force that round even when all absences are announced in advance. Its incident games can also be given priority online. The rest of the schedule is then governed by stable matchings on a bipartite graph.
+
+\section{A single vertex forces an extra round}\label{sec:dense}
+
+For even \(d\), label the shores of \(K_{d,d}\) by \(A=\{a_0,\ldots,a_{d-1}\}\) and \(B=\{b_0,\ldots,b_{d-1}\}\). Delete \(a_i b_i\) for \(0\le i<d/2\), add one vertex \(z\), and join \(z\) to each endpoint of a deleted edge. Denote the resulting graph by \(G_d\). We call an edge at \(z\) a \emph{spoke} and its other endpoint a \emph{port}.
+
+\begin{theorem}\label{thm:one}
+For every \(t\ge1\) and every even \(d>2t\), the graph \(G_d\) is \(d\)-regular, \(d\)-vertex-connected and of Class~2. Its two absence indices satisfy
+\[
+              \Abs(G_d)=\On(G_d)=d+2t+1=\chi'(G_d)+2t .
+\]
+If \(d>4t\), the same offline value is attained by \(t\)-element absence sets disjoint at adjacent vertices.
+\end{theorem}
+
+The lower bound can be read directly from the nine-vertex graph in Figure~\ref{fig:four}. Let \(A\) and \(z\) miss round~1 and let \(B\) miss round~2. Nobody can play in round~1, and every game available in round~2 meets \(z\). A matching on nine vertices contains at most four games. Six rounds therefore accommodate at most \(0+1+4\cdot4=17\) of the 18 games.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\linewidth}\centering
+{\small\bfseries The games and absences}\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  ball/.style={circle,fill=black,inner sep=0pt,minimum size=4pt}]
+  \foreach \i in {0,...,3}{
+    \coordinate (a\i) at (0,-.55*\i);
+    \coordinate (b\i) at (3.0,-.55*\i);
+  }
+  \coordinate (z) at (1.5,.9);
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+    \ifnum\i=\j\relax
+      \ifnum\i<2 \draw[ordinary,dashed] (a\i)--(b\j);
+      \else \draw[ordinary!72,line width=.5pt] (a\i)--(b\j);\fi
+    \else \draw[ordinary!72,line width=.5pt] (a\i)--(b\j);\fi
+  }}
+  \draw[inkblue,line width=1.35pt] (a0)--(b1);
+  \foreach \v in {a0,b0}{\draw[spoke,line width=1pt] (z)--(\v);}
+  \draw[spoke,line width=1pt] (z) .. controls (.55,1.02) and (-.40,.60) .. (-.38,.02) .. controls (-.39,-.22) and (-.20,-.48) .. (a1);
+  \draw[spoke,line width=1pt] (z) .. controls (2.45,1.02) and (3.40,.60) .. (3.38,.02) .. controls (3.39,-.22) and (3.20,-.48) .. (b1);
+  \foreach \i in {0,...,3}{
+    \node[ball] at (a\i) {};
+    \node[anchor=east] at (-.45,-.55*\i) {$a_{\i}$};
+    \node[ball] at (b\i) {};
+    \node[anchor=west] at (3.45,-.55*\i) {$b_{\i}$};
+  }
+  \node[ball,fill=spoke,label=above:{$z\ \{1\}$}] at (z) {};
+  \node[below] at (0,-1.80) {$A\ \{1\}$};
+  \node[below] at (3,-1.80) {$B\ \{2\}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.50\linewidth}\centering
+{\small\bfseries Outgoing arcs at \(a_0b_1\)}\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth,
+  game/.style={draw=ordinary,rounded corners=2pt,inner xsep=5pt,inner ysep=2pt}]
+  \node[game,draw=inkblue,thick] (source) at (0,.05) {$a_0b_1\ (1)$};
+  \node[game,draw=spoke] (s1) at (3.0,1.12) {$za_0$};
+  \node[game,draw=spoke] (s2) at (3.0,.40) {$zb_1$};
+  \node[game] (r2) at (3.0,-.32) {$a_3b_1\ (2)$};
+  \node[game] (r3) at (3.0,-1.04) {$a_2b_1\ (3)$};
+  \foreach \v in {s1,s2,r2,r3}{\draw[->,inkblue] (source.east)--(\v.west);}
+  \node[font=\footnotesize,align=center] at (1.4,-1.75)
+     {Parentheses give the residue\\of an ordinary game.};
+\end{tikzpicture}
+\end{minipage}
+\caption{The first counterexample. Dashed segments mark the two deleted diagonals. Braces give the absent round. The highlighted edge has residue \(1\). At \(a_0\) the missing diagonal removes its only smaller residue. At \(b_1\) residues 2 and 3 are preferred. Both spokes have priority, giving the four arcs at right.}\label{fig:four}
+\end{figure}
+
+\Needspace{6\baselineskip}
+Let \(H\) be \(d\)-regular and bipartite, with \(N\) vertices on each shore. Replace \(m\) independent edges by pairs of spokes at a single new vertex \(z\). Write \(L\) for the result. It has \(2N+1\) vertices and \(dN+m\) edges. Choose disjoint \(t\)-subsets \(I,J\) of the first \(d+2t\) rounds. Give \(I\) to \(A\cup\{z\}\) and \(J\) to \(B\). Rounds in \(I\) are empty. In a round of \(J\) every eligible game meets \(z\). Odd order bounds each remaining matching by \(N\), giving a total of at most \(dN+t\) games.
+
+For a proper absence assignment give \(A,B,z\) three pairwise disjoint \(t\)-sets \(I,J,K\), respectively. In each round of \(I\cup J\) all eligible games now meet \(z\). Consequently the two upper bounds on the number of games played in \(d+2t\) rounds are
+\begin{equation}\label{eq:capacity}
+     dN+t \quad\text{for the first assignment},\qquad
+     dN+2t \quad\text{for the proper assignment}.
+\end{equation}
+For \(G_d\) we have \(N=d\) and \(m=d/2\). The deficits are positive for \(d>2t\) and \(d>4t\), respectively. For \(t=1\) the first even degrees satisfying the two strict inequalities are 4 and 6. In the proper example eight rounds have capacity \(1+1+6\cdot6=38\) on a graph with 13 vertices and 39 edges.
+
+\paragraph{Connectivity.}
+Every vertex of \(G_d\) has degree \(d\). Delete at most \(d-1\) vertices. Both shores survive, with at least \(d+1\) original vertices between them. If both shores retain at least two vertices, one has at least three since \(d\ge4\). Any two vertices of the smaller shore have a common neighbor on the larger, as each lacks at most one cross neighbor. Every vertex on the larger shore sees the smaller one. If just one vertex \(a\) survives on a shore, all deletions were on that shore. Its only possible nonneighbor on the other shore is its former diagonal partner, connected to \(a\) through \(z\). In all cases a surviving \(z\) retains a neighbor. This proves \(d\)-connectivity, and deleting all neighbors of any vertex gives a cut of size \(d\).
+
+\paragraph{A short offline upper bound.}
+Let \(F\) be a simple graph of maximum degree \(d\) for which \(F-z\) is bipartite. With \(q=d+2t+1\), each edge has a list of at least \(d+1\) allowed rounds. Greedily give the edges at \(z\) distinct allowed colors. From the list of each remaining \(uv\) delete the colors used at its endpoints. Each endpoint sees at most one precolored edge. If at most one endpoint sees one, at least \(d\) colors remain. If both do, at least \(d-1\) remain and both residual degrees are at most \(d-1\). These lists meet the hypothesis of the bipartite list theorem of Borodin, Kostochka and Woodall \cite[Theorem 3]{bkw}, which requires the larger residual endpoint degree at each edge. This proves the offline upper bound for \(G_d\). The next argument proves the upper bound for both models directly.
+
+\section{An online strategy from the line graph}\label{sec:kernels}
+
+Charge each postponement to a game played in the same round. To specify which games can receive the charge, orient the \emph{line graph}, whose vertices are games and whose edges join games sharing a player. A \emph{kernel} of a digraph is an independent set \(K\) such that each vertex outside \(K\) has an arc into \(K\). An orientation is \emph{kernel-perfect} if every induced subdigraph has a kernel, including the empty subdigraph.
+
+\begin{lemma}\label{lem:rounds}
+If the line graph of \(F\) has a kernel-perfect orientation of maximum outdegree \(D\), then \(\chi^t_{\OL}(F)\le D+2t+1\) for every \(t\ge0\).
+\end{lemma}
+\begin{proof}
+Offer exactly the unplayed games whose players are present, and play a kernel of those offers. Each time a game is offered and postponed, one of its out-neighbors is played and removed permanently. This happens at most \(D\) times to that game. Its two players can withhold it in at most \(2t\) rounds in total. Hence it is played by round \(D+2t+1\).
+\end{proof}
+
+We shall use the following form of the stable matching argument of Gale and Shapley~\cite{gs}, as in Galvin's bipartite line-graph orientation~\cite{galvin}. Give each vertex of a bipartite graph a strict order on its incident edges. Direct each line-graph adjacency toward the preferred edge at the common endpoint. In any set of offered edges, let unmatched vertices of the left shore propose along their remaining offers, from best to worst. A right vertex holds its favorite proposal so far, releasing the previous one if necessary. Each edge receives at most one proposal. At termination the held proposals are a matching. For an unchosen offered edge \(uv\), either \(u\) holds a better match, or \(u\) proposed to \(v\) and \(v\) holds a better match. Thus every such edge points into the matching. This proves kernel-perfection for the bipartite orientation with arbitrary strict preferences.
+
+\begin{lemma}\label{lem:apex}
+Let \(H\) be a simple \(d\)-regular bipartite graph whose edges are partitioned into perfect matchings \(P_0,\ldots,P_{d-1}\). Replace \(m\) edges of \(P_0\) by pairs of spokes at one new vertex \(z\), where \(1\le 2m\le d\). The line graph of the resulting graph \(L\) has a kernel-perfect orientation of maximum outdegree at most \(d\). Each spoke has outdegree at most \(2m-1\).
+\end{lemma}
+\begin{proof}
+Call \(i\) the residue of an ordinary edge belonging to \(P_i\). The \(A\)-shore prefers smaller residues and the \(B\)-shore prefers larger ones. Each port prefers its spoke to every ordinary edge. Order the spokes strictly at \(z\), and again direct arcs toward preferred edges.
+
+An ordinary edge of residue \(i\) has at most \(i+(d-1-i)=d-1\) preferred ordinary neighbors. This leaves room for one preferred spoke. If both endpoints are ports, the edge has nonzero residue and the missing edge of \(P_0\) at its \(A\)-end removes one of the \(i\) smaller residues. There is then room for both spokes. A spoke points only to higher-ranked spokes at \(z\).
+
+In any set of offers containing spokes, choose the highest-ranked offered spoke, and discard it and its neighbors from the remaining offers. Every discarded neighbor points to that spoke, by the order at \(z\) or by the port's preference. If no spoke was offered, skip this step. The remaining graph of offers is bipartite. Its stable matching, together with the chosen spoke when present, is independent and absorbs all other offers.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:one}]
+In \(K_{d,d}\) assign \(a_i b_j\) residue \(j-i\bmod d\), using representatives \(0,\ldots,d-1\). These residue classes are perfect matchings, and the deleted edges have residue zero. Lemmas~\ref{lem:rounds} and~\ref{lem:apex} give the online upper bound. With \(t=0\) they supply a \((d+1)\)-edge coloring. Since \(G_d\) has \(d^2+d/2\) edges while \(d\) matchings cover at most \(d^2\), it is of Class~2. The inequalities in~\eqref{eq:capacity} give the asserted equalities. In particular the same known schedule of absences suffices to force the worst-case online time.
+\end{proof}
+
+The triangle \(a_0zb_1a_0\) for \(d\ge4\) shows that the orientation applies beyond bipartite graphs. It also works at \(d=2\). Together with Schauz's online lower bound it gives \(\chi^t_{\OL}(G_d)=d+2t+1\) for every even \(d\ge2\) and every \(t\ge0\), without the inequality \(d>2t\) used for the offline obstruction.
+
+\section{Regular examples of arbitrary girth}\label{sec:girth}
+
+\begin{theorem}\label{thm:girth}
+For integers \(t\ge1\), \(d\ge2t+2\) and \(g\ge3\), there is a connected, simple, 3-chromatic \(d\)-regular Class~2 graph \(G\) of girth at least \(g\) with
+\[
+                  \Abs(G)=\On(G)=d+2t+1.
+\]
+For \(d\ge4t+2\) the offline value is attained by \(t\)-element sets disjoint at adjacent vertices.
+\end{theorem}
+
+The calculation in~\eqref{eq:capacity} depends on the number of deleted matching edges and not on how dense the bipartite graph is. To preserve girth, we can take those edges in different connected bipartite graphs. This choice will also allow the total coloring to be adjusted at a single port in each piece.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:algebra}
+For \(d\ge2\) and \(g\ge3\) there is a finite connected simple \(d\)-regular bipartite graph of girth at least \(g\), equipped with a partition into \(d\) perfect matchings.
+\end{lemma}
+\begin{proof}
+Choose a prime \(p\ge g\). In the associative algebra of noncommuting polynomials in \(X_1,\ldots,X_d\) over \(\F_p\), set all words of length at least \(p\) to zero. The quotient has a basis consisting of the words of length less than \(p\), including the empty word. The ideal \(I\) spanned by the nonempty words satisfies \(I^p=0\), so \(1+I\) is a finite group under multiplication. Indeed a finite geometric series inverts \(1+x\) for \(x\in I\). Put \(s_i=1+X_i\).
+
+No nonempty freely reduced word of length less than \(p\) in the letters \(s_i^{\pm1}\) evaluates to the identity. To see this, group consecutive powers of the same generator as \(s_{i_1}^{e_1}\cdots s_{i_\ell}^{e_\ell}\). Consecutive indices differ and \(0<|e_j|<p\). In the expansion, the coefficient of \(X_{i_1}\cdots X_{i_\ell}\) is \(\prod_{j=1}^\ell e_j\). Indeed the target monomial has \(\ell\) runs of equal letters, and each syllable can supply at most one run. Every syllable must therefore contribute exactly its linear term, whose coefficient is \(e_j\) also for a negative exponent. This monomial survives truncation and its coefficient is nonzero.
+
+For an explicit connected component, let \(K=\langle s_i s_j^{-1}:1\le i,j\le d\rangle\). Use a left copy of \(K\) and a right copy of the coset \(Ks_1\), joining \(u\) to \(us_i\) for every \(i\). The equality \(Ks_i=Ks_1\) makes multiplication by \(s_i\) a bijection between shores, so each direction is a perfect matching. Their edges are distinct since the \(s_i\) have different linear terms. Two steps on the left implement any generator \(s_i s_j^{-1}\) of \(K\), hence reach the entire left shore from \(1\), and one further step reaches every right vertex. A simple cycle yields a word alternating between generators and their inverses. It is freely reduced since consecutive traversals of the same direction in opposite senses would retrace an edge. The word evaluates to the identity. Its length must be at least \(p\).
+\end{proof}
+
+\paragraph{A lobe.}
+Write \(m=\lfloor d/2\rfloor\). Take \(m\) disjoint copies of a bipartite graph from Lemma~\ref{lem:algebra}. In copy \(j\) delete one edge \(a_j b_j\) of its first matching. Introduce one common vertex \(z\) and the \(2m\) spokes \(za_j,zb_j\). We call the result a lobe and the original bipartite graphs its pieces. Let \(N\) be the total size of the left shores, equal to that of the right shores. The lobe has \(dN+m\) edges, degree \(2m\) at \(z\), and degree \(d\) elsewhere.
+
+The deleted edge is on an even cycle formed by its matching and any other factor. Thus its deletion leaves each piece connected, and its replacement creates an odd cycle. A simple cycle through \(z\) lies in one piece together with its two spokes. The original path between its two ports, together with the deleted edge, is a cycle in the bipartite input. The new cycle is one edge longer. All other cycles inherit their lengths. In particular the lobe has girth at least \(g\) and chromatic number three, with the shores and \(z\) as color classes. Its \(dN+m\) edges cannot be covered by \(d\) matchings.
+
+\paragraph{Restoring the missing degree.}
+For even \(d\) the lobe is regular. For odd \(d\) its apex has degree \(d-1\). Take a path \(T\) on \(h\ge1\) vertices, called centers. Join each center \(v\) to the apices of \(d-d_T(v)\) new lobes (Figure~\ref{fig:tree}). The result is connected and \(d\)-regular. The path and the edges to the apices form a tree \(S\) of bridges, so every cycle lies in a lobe. Alternate colors \(0,1\) on the path and use \(0,1,2\) on the shores and apex of each lobe. This three-coloring is optimal since a lobe contains an odd cycle. The number of vertex-disjoint lobes is
+\begin{equation}\label{eq:number}
+                 dh-2(h-1)=(d-2)h+2 .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.47\linewidth}\centering
+{\small\bfseries The connecting tree}\par\smallskip
+\begin{tikzpicture}[x=.94cm,y=.94cm,font=\small,
+  ctr/.style={circle,draw=inkblue,fill=white,minimum size=16pt,inner sep=1pt},
+  leaf/.style={circle,fill=spoke,minimum size=4pt,inner sep=0pt}]
+  \coordinate (c0) at (0,0); \coordinate (c1) at (2.2,0);
+  \draw[inkblue,thick] (c0)--(c1);
+  \foreach \a in {88,123,158,202,237,272}{
+    \path (c0) ++(\a:1.32) coordinate (l);
+    \draw[ordinary] (c0)--(l); \node[leaf] at (l) {};
+    \path (c1) ++({180-\a}:1.32) coordinate (r);
+    \draw[ordinary] (c1)--(r); \node[leaf] at (r) {};
+  }
+  \node[ctr] at (c0) {$0$}; \node[ctr] at (c1) {$1$};
+  \node[font=\footnotesize] at (1.1,-1.88) {Each dot is a lobe apex.};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\linewidth}\centering
+{\small\bfseries One lobe at a leaf}\par\smallskip
+\begin{tikzpicture}[x=.94cm,y=.94cm,font=\small,
+  port/.style={circle,fill=black,minimum size=3pt,inner sep=0pt}]
+  \coordinate (ap) at (1.3,0);
+  \draw[ordinary,thick] (-.10,0)--(ap) node[midway,above,font=\footnotesize]{bridge};
+  \foreach \j/\y in {1/1.12,2/0,3/-1.12}{
+    \draw[draw=ordinary,fill=ordinary!5,rounded corners=2pt]
+        (2.80,\y-.36) rectangle (5.42,\y+.36);
+    \node at (4.12,\y) {$H_{\j}-a_{\j}b_{\j}$};
+    \foreach \offset in {-.19,.19}{
+      \draw[spoke,line width=.8pt] (ap)--(2.80,\y+\offset);
+      \node[port] at (2.80,\y+\offset) {};
+    }
+  }
+  \node[circle,fill=spoke,minimum size=5pt,inner sep=0pt,label=below:{$z$}] at (ap) {};
+  \node[font=\footnotesize] at (2.7,-1.88) {Each piece contributes two ports.};
+\end{tikzpicture}
+\end{minipage}
+\caption{The odd-degree construction for \(d=7\) and \(h=2\). Each center has six lobe bridges and one path edge. Expanding a leaf exposes six spokes and three bipartite pieces. In this example each lobe forces exactly one change to the prescribed vertex colors.}\label{fig:tree}
+\end{figure}
+
+\FloatBarrier
+\begin{proof}[Proof of Theorem~\ref{thm:girth}]
+Apply~\eqref{eq:capacity} to one lobe. We have \(m>t\), and \(m>2t\) in the proper case. Extend the first absence assignment arbitrarily outside that lobe. For the proper assignment use three disjoint \(t\)-sets on the three color classes just described. Any global schedule must play all games of the lobe.
+
+For the upper bound Lemma~\ref{lem:apex} applies to the disjoint union of the bipartite pieces in a lobe, using the same matching labels in every piece. This settles the even case. In the odd case orient each lobe as in that lemma. Give \(S\) a proper edge coloring with residues \(0,\ldots,d-1\). This is obtained by rooting the tree and giving the child edges at each vertex distinct colors different from its parent-edge color. On the two shores of \(S\) prefer smaller and larger residues, respectively. The resulting tree edges have at most \(d-1\) preferred tree neighbors. Direct every adjacency between a tree edge and a lobe edge toward the tree edge. Only the spokes gain an outgoing arc, one per spoke, so their outdegree is at most \(2m=d-1\). All outdegrees are at most \(d\).
+
+For any offers take a stable matching of the offered tree edges. Discard all lobe offers incident with this matching, then take a kernel of each lobe's remaining offers. The union is independent. Unchosen tree edges point to the tree matching, discarded lobe edges do so as well, and each other unchosen lobe edge points into its own lobe kernel. Lemma~\ref{lem:rounds} now gives the required online upper bound. With full attendance it gives a \((d+1)\)-edge coloring, while one lobe already needs \(d+1\) colors. This proves the Class~2 assertion for both parities.
+\end{proof}
+
+\paragraph{Using one connected bipartite input.}
+The capacity obstruction at large girth can also be realized by choosing all \(m\) deleted edges in one connected graph \(H\). Lemma~\ref{lem:algebra} provides inputs of unbounded order at fixed \(d\), since a finite graph of minimum degree two contains a cycle and its girth can be made arbitrarily large. Take girth at least \(g\) and a factor with more than \(2m\sum_{i=0}^{g}d^i\) edges. Greedily choose \(m\) edges of this factor whose endpoint pairs are at mutual distance at least \(g\). Each choice forbids at most \(2\sum_{i=0}^{g}d^i\) candidates, by counting vertices near its two ends. Replace the chosen edges by pairs of spokes through \(z\). Their replacement paths preserve connectivity. A cycle through \(z\) either connects ports from different pairs, at distance at least \(g\) in \(H\), or uses an alternative path for one deleted edge, of length at least \(g-1\). The count in~\eqref{eq:capacity} and Lemma~\ref{lem:apex} apply directly. For the exact edit distances below we use separate pieces, so that a matching in one piece can be recolored independently of the others.
+
+\Needspace{10\baselineskip}
+\section{Distance from a prescribed vertex coloring}\label{sec:distance}
+
+A total coloring assigns colors to vertices and edges, separating adjacent vertices, incident edges, and each edge from both endpoints. The Total Coloring Conjecture of Behzad and Vizing~\cite{behzad,vizing} asks for \emph{some} total coloring with at most \(d+2\) colors. A proper singleton absence at each vertex specifies its color before the edges are colored, so the failure of a prescribed assignment leaves the conjecture open. We measure how much freedom the vertices actually need, allowing all edge colors to be chosen afresh.
+
+Use a common palette \(P\) of \(d+2\) names containing the prescribed vertex colors. For a proper vertex coloring \(f_0\), write
+\[
+ \delta_{d+2}(G,f_0)=
+ \min_{\Phi}\big|\{v\in V(G):\Phi(v)\ne f_0(v)\}\big|,
+\]
+where \(\Phi\) ranges over total colorings from \(P\), with minimum \(+\infty\) if there are none. All permutations of the palette are available in this minimum. An \emph{optimal vertex coloring} uses exactly \(\chi(G)\) colors. A graph is \emph{uniquely \(k\)-colorable} if its chromatic number is \(k\) and its partition into \(k\) color classes is unique up to renaming.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:pins}
+The following hold for the \((d+2)\)-color palette.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every even \(d\ge4\) and \(g\ge3\), there is a connected odd-order \(d\)-regular 3-chromatic Class~2 graph of girth at least \(g\) with a proper three-coloring \(f_0\) such that \(\delta_{d+2}(G,f_0)=d/2-2\).
+\item For every odd \(d=2m+1\ge7\), \(g\ge3\), and even \(h\ge2\), there is a connected \(d\)-regular 3-chromatic Class~2 graph of girth at least \(g\) with a proper three-coloring \(f_0\) such that
+\[
+              \delta_{d+2}(G,f_0)=(m-2)\big((d-2)h+2\big).
+\]
+\item For every \(k\ge3\) and arbitrarily large \(d\) there are connected uniquely \(k\)-colorable Class~2 graphs of maximum degree \(d\) on which any \((d+2)\)-total coloring requires more than \(k\) vertex colors and differs from every optimal vertex coloring in at least \(d/2-O(k)\) positions. For \(k=3\) and every even \(d\ge12\) there is a regular family with minimum total palette exactly \(d+3\) under a three-vertex-color restriction.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{lem:edits}
+Let \(F\) be a subgraph of \(G\) and let \(P\) contain the names of \(f_0\). For each \(c\in P\) let \(M_c\) be an upper bound on the matching number of \(F-f_0^{-1}(c)\). Every total coloring from \(P\) changes at least \(|E(F)|-\sum_{c\in P} M_c\) vertex colors in \(F\).
+\end{lemma}
+\begin{proof}
+In the proposed coloring, at most \(M_c\) edges of color \(c\) in \(F\) avoid all vertices originally colored \(c\). Each remaining edge of that color has an endpoint that left \(c\). Charge one such endpoint. Edges of color \(c\) form a matching, and each charged vertex has just one original color. Hence all charges are to distinct changed vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pins}\textup{(a),(b)}]
+Use the lobe and the center path of Section~\ref{sec:girth}, with \(f_0\) equal to \(0,1,2\) on the two shores and apex and \(0,1\) alternating on the path. For even \(d\), take a single lobe. Its odd order and all the graph properties follow from the construction, also when \(d=4\). In a lobe the matchings of colors 0 and 1 under \(f_0\) each have capacity at most one. The other \(d\) names have capacity at most \(N\) each. By Lemma~\ref{lem:edits} at least \((dN+m)-(dN+2)=m-2\) vertices change in each lobe. These bounds add because the lobes are vertex-disjoint. Changing a center cannot pay for a deficit inside a lobe.
+
+For equality, use the palette \(0,1,2\) together with a set \(D\) of \(d-1\) further colors. First deal with the center path if \(d\) is odd. Color its perfect matching with 2 and its remaining edges with a fixed \(\gamma\in D\). At each center assign its lobe bridges distinct colors of \(D\) absent from its path edges. At an endpoint all \(d-1\) colors are available for its \(d-1\) bridges. An internal center has \(d-2\) available colors and as many bridges. Every center keeps its prescribed color.
+
+It remains to color a single lobe. Reserve the bridge color at \(z\) if there is one. Give \(za_1\) color 1 and \(zb_2\) color 0. Give the other \(2m-2\) spokes distinct colors from \(D\), avoiding the reserved color. There are enough such names in either parity. The apex keeps color 2. Within piece \(j\), the matching that contained the deleted edge will be called its \emph{broken matching}. This matching misses exactly the two ports. All other matchings of the original factorization are intact.
+
+In pieces 1 and 2, give the broken matching the color of the unique spoke there with color in \(D\). Assign the other \(d-1\) names in \(\{2\}\cup D\) bijectively to the intact matchings. At both ports the missing matching frees its color. The exceptional spoke of color 1 or 0 meets a port of color 0 or 1, respectively.
+
+In each piece \(j\ge3\), write \(p\) for the color of \(zb_j\) and \(r\) for the color of \(za_j\). Give \(a_j\) the new vertex color \(p\). Give the broken matching color \(p\) and one intact matching color \(r\), except that its edge \(a_j w\) receives color 0. Distribute the other \(d-2\) colors in \(\{2\}\cup D\) among the remaining factors. At \(a_j\) there is no edge of color \(p\), and the change on \(a_jw\) frees \(r\) for \(za_j\). At \(b_j\) the missing matching frees \(p\) for its spoke. At \(w\), a vertex of color 1, the exceptional edge is the only incident edge of color 0. Every neighbor of the changed vertex has color 1 or 2. All other incidences are proper by the factorization. The spoke colors are distinct at \(z\) and avoid both its vertex color and any bridge color. Thus the construction changes exactly one vertex in each of pieces \(3,\ldots,m\). The single-lobe count and~\eqref{eq:number} give the two equalities.
+\end{proof}
+
+\section{When the optimal vertex partition is forced}\label{sec:unique}
+
+The coloring in the preceding section singles out a partition of the vertices. To obstruct every optimal partition we add centers that are forced to receive the same color. In a three-coloring, two adjacent common neighbors suffice to force this agreement. A clique of \(k-1\) common neighbors will play the same role for \(k\) colors.
+
+\paragraph{Three vertex colors.}
+Let \(d=2s\ge12\), and put \(p=\lfloor s/2\rfloor\). Index the shores of \(K_{d,d}\) by \(0,\ldots,d-1\). Take the index intervals
+\[
+ S_0=\{0,\ldots,s-1\},\quad S_1=\{s-p,\ldots,2s-p-1\},\quad
+ S_2=\{s,\ldots,2s-1\}.
+\]
+For \(j=0,2\) replace each diagonal \(a_i b_i\), \(i\in S_j\), by two spokes through \(z_j\). For \(j=1\) use \(a_i b_{\sigma(i)}\), where \(\sigma\) is cyclic successor within \(S_1\), with common center \(z_1\). The deleted matchings are edge-disjoint. The graph \(F_d\) is simple, \(d\)-regular and of order \(2d+3\). Its edge count exceeds \(d(d+1)\), so \(d\) matchings cannot cover it.
+
+Each of \(S_0\cap S_1\) and \(S_1\cap S_2\) contains at least three indices. In each overlap choose \(a_i\) and a surviving adjacent \(b_j\) with both indices there. This is possible since each \(a_i\) lost at most two cross edges. These vertices are adjacent common neighbors of the corresponding centers, forcing \(z_0,z_1,z_2\) to have one color. Every original vertex sees a center. The surviving bipartite core has minimum degree at least \(d-2>d/2\), so any two same-shore vertices have a common neighbor and the core is connected. It must use the other two names, one on each shore. The indicated partition is proper, and the adjacent common neighbors form a triangle with a center. This proves unique three-colorability.
+
+Fix any labeling of this partition by \(0,1,2\) on the shores and the centers. With \(d+2\) colors the matching capacities of these three names are at most \(3,3,d\). For the first two, all eligible edges meet a center. For the third, only the \(2d\) original vertices remain. Each of the \(d-1\) unused names covers at most \(d+1\) edges. The excess in Lemma~\ref{lem:edits} is therefore
+\begin{equation}\label{eq:triple}
+    |E(F_d)|-\big(3+3+d+(d-1)(d+1)\big)=d/2-5 .
+\end{equation}
+This is positive for every even \(d\ge12\). A total coloring with only three names on vertices would induce the unique partition and violate this bound for its own labeling.
+
+For the upper bound, every proper three-coloring of a simple graph of maximum degree \(d\) extends to a total coloring with \(d+3\) names. Use a \((d+1)\)-edge coloring, whose elementary proof is recalled in the appendix. Keep \(d\) of its matching classes in colors disjoint from the three vertex names. Give each edge of the last matching the third vertex name absent from its endpoints. This extension attains the restricted minimum \(d+3\). The same edge-color bound and the edge count above give \(\chi'(F_d)=d+1\).
+
+\paragraph{Any fixed number of vertex colors.}
+Make \(k-2\) independent groups of centers, initially of size three. If their total is even, add a fourth center to the last group. Write \(b_j\) for the group sizes and \(H\) for the resulting odd total. Join different groups completely. Choose any multiple \(d\) of six with \(d\ge12(H+1)\), and put \(s=(d-H-1)/2\). On the cyclic index set of \(K_{d,d}\) take three intervals of length \(s\) starting at \(0,d/3,2d/3\). They cover the index set. Two successive intervals overlap in \(s-d/3=(d-3H-3)/6>H\) indices.
+
+Every group has one center of each interval type \(0,1,2\), and a fourth center repeats type 1. Number all centers \(x=0,\ldots,H-1\). For center \(x\), replace the matching that takes each \(a_i\) in its interval to the \(b\)-index \(x\) steps ahead in that interval's cyclic order by pairs of spokes through \(x\). The difference of indices modulo \(d\) is \(x\) or \(x-s\). As \(H<s\) and \(H<d-s\), these two ranges are disjoint modulo \(d\), and either difference determines \(x\). The matchings for distinct centers are therefore edge-disjoint. Each original vertex retains degree \(d\). A center in group \(j\) has degree \(2s+H-b_j=d-1-b_j\). The sum of all deficits from \(d\) is
+\begin{equation}\label{eq:deficit}
+                  L=\sum_j b_j(b_j+1)\le5H .
+\end{equation}
+
+To prove uniqueness, compare in a group its centers of types 0 and 1, then of types 1 and 2, and the two copies of type 1 when present. Their common interval overlap has more than \(H\) indices, so it contains the indices of a surviving edge \(a_i b_j\), since at most \(H\) cross neighbors were lost at \(a_i\). From each other group take its center of the first type in the comparison. These \(k-3\) centers and \(a_i,b_j\) form a \((k-1)\)-clique adjacent to both compared centers. This forces agreement within each group and also exhibits a \(k\)-clique after adjoining one compared center. Different groups have distinct colors. Each original vertex sees every group, and the cross graph has minimum degree at least \(d-H>d/2\). As above, it is connected and forces the two remaining names on its shores. Conversely, the shores and the groups do form a proper \(k\)-coloring. The graph is connected and uniquely \(k\)-colorable.
+
+Its order \(n=2d+H\) is odd, and its edge count is \(d(n-1)/2+(d-L)/2>d\lfloor n/2\rfloor\). The edge-color bound in the appendix gives Class~2. Relative to any labeling of the unique partition, the two shore names each admit at most \(H\) edges under the original vertex coloring, since every eligible edge meets a center. The other \(d\) names each admit at most \((n-1)/2\). By Lemma~\ref{lem:edits}, any \((d+2)\)-total coloring must change at least
+\[
+             \frac{d-L}{2}-2H \ \ge\ \frac{d-9H}{2}>0
+\]
+vertices. Using only \(k\) vertex names would again induce an optimal partition, contradicting the bound for that very labeling. Since \(H\le3(k-2)+1\), this proves Theorem~\ref{thm:pins}(c). The assertion for these general \(k\)-colorable graphs is a necessary condition on a total coloring. Existence at \(d+2\) for every member of this family remains a separate question.
+
+\Needspace{13\baselineskip}
+\section{Finite certificates}\label{sec:finite}
+
+For a girth-eight instance of Theorem~\ref{thm:pins}(b), take a finite-field incidence graph of Wenger type~\cite{wenger}. Its point and line sets are copies of \(\F_7^3\). A point \((a,b,c)\) and a line \((x,y,w)\) are adjacent when
+\begin{equation}\label{eq:field}
+                         b+y=ax,\qquad c+w=ax^2 .
+\end{equation}
+Fixing \(x-a\) gives a perfect matching. In the full graph a two-step move between points on a line of first coordinate \(x\) adds a multiple of \((1,x,x^2)\). The three vectors for \(x=0,1,2\) span \(\F_7^3\), so the graph is connected. Two distinct points on a common line have distinct first coordinates, whose difference together with the difference in \(b\) determines \(x\). This excludes a 4-cycle. On a 6-cycle the successive lines have three distinct first coordinates \(x_i\), since lines through a point have distinct first coordinates. The successive nonzero differences \(s_i\) in the point coordinate \(a\) would satisfy \(\sum_i s_i x_i^j=0\) for \(j=0,1,2\). The Vandermonde determinant is nonzero. Thus the girth is at least eight.
+
+At \(d=7\) each lobe uses three 686-vertex pieces and one apex. Two adjacent centers have six lobes each, as in Figure~\ref{fig:tree}. This gives \(2+12(3\cdot686+1)=24\,710\) vertices and exact edit distance 12. Dropping direction \(x-a=6\) gives the smaller even-degree example in Table~\ref{tab:certificates}.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite certificates. Capacity counts use one fewer round than the optimum. Distances count vertex edits with all edges free and a palette of \(d+2\).}\label{tab:certificates}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Graph or orientation & Vertices & Edges & Certified value\\
+\midrule
+\(G_4\), one absence          & 9 & 18 & capacity 17, optimum 7 rounds\\
+\(G_6\), disjoint absences    & 13 & 39 & capacity 38, optimum 9 rounds\\
+Line graph of \(G_2\)         & 5 & 5 & kernels on all \(32\) offers\({}^{*}\)\\
+Line graph of \(G_4\)         & 18 & 54 & kernels on all \(262\,144\) offers\({}^{*}\)\\
+\addlinespace
+Girth 8, \(d=6\)              & \(2\,059\) & \(6\,177\) & distance 1\\
+Girth 8, \(d=7,\ h=2\)        & \(24\,710\) & \(86\,485\) & distance 12\\
+Girth 4, \(d=7,\ h=4\)        & 950 & \(3\,325\) & distance 22\\
+Girth 4, \(d=9,\ h=4\)        & \(2\,194\) & \(9\,873\) & distance 60\\
+\addlinespace
+\(F_d,\ d=12,14,\ldots,28\) & \(2d+3\) & \(d(2d+3)/2\) &
+                 distances \(1,2,\ldots,9\)\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\({}^{*}\)An offer is a subset of the original games, or equivalently of the line-graph vertices.}
+\end{table}
+
+The three theorems have analytic proofs. The verifier computes round capacities on \(G_4,G_6\) by branching on the mate, if any, of one vertex. It checks their schedules and connectivity, and tests both threshold examples at \(t=2,3,5\). Among singleton assignments in \([d+2]\) up to color permutation, all 51 on \(G_2\) extend in four rounds and all 623 proper ones on \(G_4\) extend in six. Greedily filling empty or out-of-palette prescriptions only adds restrictions. Properness can be retained since each vertex has at most \(d\) neighbors. This gives minimality within the family for the two respective counterexamples.
+
+For each offer in the two small orientations the verifier checks kernel independence and absorption. It also tests all 512 tree offers with three choices of lobe offers on a 5-regular graph with two centers. Breadth-first searches in a bipartite piece and its subdivision give the listed girths, since every cycle of the assembled graph lies in one such subdivided piece. Each total coloring is checked for vertex, edge and incidence conflicts.
+
+For \(F_d\) the certificates specify the vertex edits and one color per edge in lexicographic endpoint order. They attain the bound \(d/2-5\) in~\eqref{eq:triple} at all nine degrees. Renaming colors gives equality for every labeling of the partition.
+
+\appendix
+\section{Vizing's edge-color bound}\label{sec:fan}
+
+For completeness we give the fan argument for Vizing's bound~\cite{vizing}. In a simple graph of maximum degree \(d\), color the edges one by one from \(d+1\) names. Suppose \(xy_1\) is the next edge to color, regarding later edges as absent. Grow a sequence of distinct neighbors \(y_1,\ldots,y_k\) of \(x\) by appending a neighbor whose edge at \(x\) has a color missing at the last vertex of the sequence. Stop when no new neighbor can be appended. A \emph{rotation} up to \(y_i\) moves the color of \(xy_{j+1}\) to \(xy_j\) for \(1\le j<i\), leaving \(xy_i\) blank. Each moved color was missing at its receiving vertex, and the colors used at \(x\) are preserved. Thus a color missing at both \(x\) and \(y_i\) completes this rotation.
+
+Choose a color \(\alpha\) missing at \(x\) and a color \(\beta\) missing at \(y_k\). If \(\beta\) is missing at \(x\), rotate up to \(y_k\) and finish. Otherwise \(x\) uses \(\beta\) on some \(xy_j\) with \(2\le j\le k\), by maximality of the sequence. Thus \(\beta\) is missing at \(y_{j-1}\) as well. Interchange \(\alpha\) and \(\beta\) on their alternating path from \(x\). This frees \(\beta\) at \(x\). The path can meet at most one of the two distinct vertices \(y_{j-1},y_k\), since both lacked \(\beta\) and \(x\) itself is an endpoint.
+
+If it misses \(y_{j-1}\), rotate the prefix ending there and use \(\beta\). All colors moved in this prefix are different from \(\alpha,\beta\). If the path meets \(y_{j-1}\), it ends there, so \(\alpha\) is now missing there and \(\beta\) is still missing at \(y_k\). The only recolored edge of the sequence is \(xy_j\), whose new color \(\alpha\) is available at \(y_{j-1}\). Rotate to \(y_k\) and use \(\beta\). This extends the coloring in every case and proves the bound by induction.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}\small
+\bibitem{behzad} M. Behzad, \emph{Graphs and their chromatic numbers}, Ph.D. thesis, Michigan State University, 1965.
+\bibitem{bkw} O. V. Borodin, A. V. Kostochka and D. R. Woodall, List edge and list total colourings of multigraphs, \emph{J. Combin. Theory Ser. B} \textbf{71} (1997), no.~2, 184--204. \href{https://doi.org/10.1006/jctb.1997.1780}{doi:10.1006/jctb.1997.1780}.
+\bibitem{gs} D. Gale and L. S. Shapley, College admissions and the stability of marriage, \emph{Amer. Math. Monthly} \textbf{69} (1962), no.~1, 9--15. \href{https://doi.org/10.1080/00029890.1962.11989827}{doi:10.1080/00029890.1962.11989827}.
+\bibitem{galvin} F. Galvin, The list chromatic index of a bipartite multigraph, \emph{J. Combin. Theory Ser. B} \textbf{63} (1995), no.~1, 153--158. \href{https://doi.org/10.1006/jctb.1995.1011}{doi:10.1006/jctb.1995.1011}.
+\bibitem{plantholt} M. J. Plantholt and S. K. Tipnis, On the list chromatic index of nearly bipartite multigraphs, \emph{Australas. J. Combin.} \textbf{19} (1999), 157--170.
+\bibitem{paint} U. Schauz, Mr. Paint and Mrs. Correct, \emph{Electron. J. Combin.} \textbf{16} (2009), no.~1, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1r77}{Research Paper 77}.
+\bibitem{schauz} U. Schauz, The tournament scheduling problem with absences, \emph{European J. Oper. Res.} \textbf{254} (2016), no.~3, 746--754. \href{https://doi.org/10.1016/j.ejor.2016.04.056}{doi:10.1016/j.ejor.2016.04.056}. \href{https://arxiv.org/abs/1509.00488}{arXiv:1509.00488}.
+\bibitem{vizing} V. G. Vizing, On an estimate of the chromatic class of a \(p\)-graph, \emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\bibitem{wenger} R. Wenger, Extremal graphs with no \(C^4\)'s, \(C^6\)'s, or \(C^{10}\)'s, \emph{J. Combin. Theory Ser. B} \textbf{52} (1991), no.~1, 113--116. \href{https://doi.org/10.1016/0095-8956(91)90097-4}{doi:10.1016/0095-8956(91)90097-4}.
+\end{thebibliography}
+\end{document}

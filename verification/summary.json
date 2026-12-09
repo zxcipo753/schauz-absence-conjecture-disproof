@@ -1,0 +1,595 @@
+{
+  "block_colorings": [
+    {
+      "block_shore_size": 4,
+      "capacity_deficit_per_lobe": 0,
+      "centers": 0,
+      "degree": 4,
+      "edges": 34,
+      "exact_distance": 0,
+      "girth": 4,
+      "lobes": 1,
+      "total_palette": 6,
+      "vertices": 17
+    },
+    {
+      "block_shore_size": 6,
+      "capacity_deficit_per_lobe": 1,
+      "centers": 0,
+      "degree": 6,
+      "edges": 111,
+      "exact_distance": 1,
+      "girth": 4,
+      "lobes": 1,
+      "total_palette": 8,
+      "vertices": 37
+    },
+    {
+      "block_shore_size": 8,
+      "capacity_deficit_per_lobe": 2,
+      "centers": 0,
+      "degree": 8,
+      "edges": 260,
+      "exact_distance": 2,
+      "girth": 4,
+      "lobes": 1,
+      "total_palette": 10,
+      "vertices": 65
+    },
+    {
+      "block_shore_size": 12,
+      "capacity_deficit_per_lobe": 4,
+      "centers": 0,
+      "degree": 12,
+      "edges": 870,
+      "exact_distance": 4,
+      "girth": 4,
+      "lobes": 1,
+      "total_palette": 14,
+      "vertices": 145
+    },
+    {
+      "block_shore_size": 343,
+      "capacity_deficit_per_lobe": 1,
+      "centers": 0,
+      "degree": 6,
+      "edges": 6177,
+      "exact_distance": 1,
+      "girth": 8,
+      "lobes": 1,
+      "total_palette": 8,
+      "vertices": 2059
+    },
+    {
+      "block_shore_size": 343,
+      "capacity_deficit_per_lobe": 1,
+      "centers": 2,
+      "degree": 7,
+      "edges": 86485,
+      "exact_distance": 12,
+      "girth": 8,
+      "lobes": 12,
+      "total_palette": 9,
+      "vertices": 24710
+    },
+    {
+      "block_shore_size": 7,
+      "capacity_deficit_per_lobe": 1,
+      "centers": 4,
+      "degree": 7,
+      "edges": 3325,
+      "exact_distance": 22,
+      "girth": 4,
+      "lobes": 22,
+      "total_palette": 9,
+      "vertices": 950
+    },
+    {
+      "block_shore_size": 9,
+      "capacity_deficit_per_lobe": 2,
+      "centers": 4,
+      "degree": 9,
+      "edges": 9873,
+      "exact_distance": 60,
+      "girth": 4,
+      "lobes": 30,
+      "total_palette": 11,
+      "vertices": 2194
+    }
+  ],
+  "bridge_kernel_checks": {
+    "combined_offers": 1536,
+    "degree": 5,
+    "edges": 225,
+    "maximum_outdegree": 5,
+    "tree_subsets": 512,
+    "vertices": 90
+  },
+  "exhaustive_kernels": [
+    {
+      "degree": 2,
+      "edge_subsets": 32,
+      "line_edges": 5,
+      "maximum_outdegree": 2
+    },
+    {
+      "degree": 4,
+      "edge_subsets": 262144,
+      "line_edges": 54,
+      "maximum_outdegree": 4
+    }
+  ],
+  "multiple_absence_examples": [
+    {
+      "capacity": 38,
+      "degree": 6,
+      "disjoint": false,
+      "edges": 39,
+      "rounds": 11,
+      "t": 2
+    },
+    {
+      "capacity": 104,
+      "degree": 10,
+      "disjoint": true,
+      "edges": 105,
+      "rounds": 15,
+      "t": 2
+    },
+    {
+      "capacity": 67,
+      "degree": 8,
+      "disjoint": false,
+      "edges": 68,
+      "rounds": 15,
+      "t": 3
+    },
+    {
+      "capacity": 202,
+      "degree": 14,
+      "disjoint": true,
+      "edges": 203,
+      "rounds": 21,
+      "t": 3
+    },
+    {
+      "capacity": 149,
+      "degree": 12,
+      "disjoint": false,
+      "edges": 150,
+      "rounds": 23,
+      "t": 5
+    },
+    {
+      "capacity": 494,
+      "degree": 22,
+      "disjoint": true,
+      "edges": 495,
+      "rounds": 33,
+      "t": 5
+    }
+  ],
+  "small_absence_examples": [
+    {
+      "capacity": 17,
+      "degree": 4,
+      "disjoint": false,
+      "edges": 18,
+      "round_maxima_at_one_fewer": [
+        0,
+        1,
+        4,
+        4,
+        4,
+        4
+      ],
+      "rounds": 7,
+      "schedule": [
+        [],
+        [
+          [
+            0,
+            8
+          ]
+        ],
+        [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          [
+            0,
+            7
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "t": 1,
+      "vertex_connectivity": 4,
+      "vertices": 9
+    },
+    {
+      "capacity": 38,
+      "degree": 6,
+      "disjoint": true,
+      "edges": 39,
+      "round_maxima_at_one_fewer": [
+        1,
+        1,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "rounds": 9,
+      "schedule": [
+        [
+          [
+            6,
+            12
+          ]
+        ],
+        [
+          [
+            0,
+            12
+          ]
+        ],
+        [
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        [
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      ],
+      "t": 1,
+      "vertex_connectivity": 6,
+      "vertices": 13
+    }
+  ],
+  "smaller_family_checks": [
+    {
+      "classes": 51,
+      "degree": 2,
+      "proper_only": false,
+      "rounds": 4,
+      "t": 1
+    },
+    {
+      "classes": 623,
+      "degree": 4,
+      "proper_only": true,
+      "rounds": 6,
+      "t": 1
+    }
+  ],
+  "three_center_distances": [
+    {
+      "degree": 12,
+      "edges": 162,
+      "exact_distance": 1,
+      "pinned_capacity": 161,
+      "vertices": 27
+    },
+    {
+      "degree": 14,
+      "edges": 217,
+      "exact_distance": 2,
+      "pinned_capacity": 215,
+      "vertices": 31
+    },
+    {
+      "degree": 16,
+      "edges": 280,
+      "exact_distance": 3,
+      "pinned_capacity": 277,
+      "vertices": 35
+    },
+    {
+      "degree": 18,
+      "edges": 351,
+      "exact_distance": 4,
+      "pinned_capacity": 347,
+      "vertices": 39
+    },
+    {
+      "degree": 20,
+      "edges": 430,
+      "exact_distance": 5,
+      "pinned_capacity": 425,
+      "vertices": 43
+    },
+    {
+      "degree": 22,
+      "edges": 517,
+      "exact_distance": 6,
+      "pinned_capacity": 511,
+      "vertices": 47
+    },
+    {
+      "degree": 24,
+      "edges": 612,
+      "exact_distance": 7,
+      "pinned_capacity": 605,
+      "vertices": 51
+    },
+    {
+      "degree": 26,
+      "edges": 715,
+      "exact_distance": 8,
+      "pinned_capacity": 707,
+      "vertices": 55
+    },
+    {
+      "degree": 28,
+      "edges": 826,
+      "exact_distance": 9,
+      "pinned_capacity": 817,
+      "vertices": 59
+    }
+  ],
+  "uniquely_colorable_examples": [
+    {
+      "centers": 3,
+      "chromatic_number": 3,
+      "degree": 48,
+      "degree_deficit": 12,
+      "edges": 2370,
+      "edit_lower_bound": 12,
+      "vertices": 99
+    },
+    {
+      "centers": 7,
+      "chromatic_number": 4,
+      "degree": 96,
+      "degree_deficit": 32,
+      "edges": 9536,
+      "edit_lower_bound": 18,
+      "vertices": 199
+    },
+    {
+      "centers": 9,
+      "chromatic_number": 5,
+      "degree": 120,
+      "degree_deficit": 36,
+      "edges": 14922,
+      "edit_lower_bound": 24,
+      "vertices": 249
+    },
+    {
+      "centers": 13,
+      "chromatic_number": 6,
+      "degree": 168,
+      "degree_deficit": 56,
+      "edges": 29288,
+      "edit_lower_bound": 30,
+      "vertices": 349
+    }
+  ],
+  "verified": true
+}
