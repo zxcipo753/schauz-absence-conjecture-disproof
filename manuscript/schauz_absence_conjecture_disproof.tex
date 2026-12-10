@@ -31,10 +31,8 @@
 \clubpenalty=10000
 \title{Disproof of Schauz's conjecture on absence indices and exact online edge coloring of Class 2 graphs}
 \author{Qian Peng\thanks{Corresponding author.
-  \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}\\[-1pt]
-  {\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
-  \and Peiwei Wu\\[-1pt]
-  {\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
+  \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
 \date{December 10, 2026}
 
 \begin{document}
@@ -390,8 +388,11 @@ Choose a color \(\alpha\) missing at \(x\) and a color \(\beta\) missing at \(y_
 
 If it misses \(y_{j-1}\), rotate the prefix ending there and use \(\beta\). All colors moved in this prefix are different from \(\alpha,\beta\). If the path meets \(y_{j-1}\), it ends there, so \(\alpha\) is now missing there and \(\beta\) is still missing at \(y_k\). The only recolored edge of the sequence is \(xy_j\), whose new color \(\alpha\) is available at \(y_{j-1}\). Rotate to \(y_k\) and use \(\beta\). This extends the coloring in every case and proves the bound by induction.
 
+\paragraph{Formal verification.}
+The companion Lean~4 development under \texttt{lean/} (Lean~4.35.0, Mathlib commit \texttt{56a005855ea1}, 11 modules, 7{,}714 lines) provides a completely unconditional formalization of all results in the paper: Theorems~\ref{thm:one}--\ref{thm:pins}, Lemmas~\ref{lem:rounds}, \ref{lem:apex}, \ref{lem:algebra}, and~\ref{lem:edits}, the inequality \(\Abs(G)\le\On(G)\), and Vizing's edge-color bound in Appendix~\ref{sec:fan}. Every exported theorem is locked by definitional \texttt{rfl} equality in \texttt{SchauzAbsence/Audit.lean} against a standalone Mathlib-only specification (\texttt{SchauzAbsence/SpecGate.lean}). The build completes with zero warnings, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide} (\texttt{\#print axioms} strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}), and independent export replay via \texttt{lean/check\_lean.py} passes \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \mbox{\texttt{leanchecker {-}{-}fresh}}, and \texttt{nanoda\_bin} (13{,}978 declarations, zero errors).
+
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{10}\small
 \bibitem{behzad} M. Behzad, \emph{Graphs and their chromatic numbers}, Ph.D. thesis, Michigan State University, 1965.

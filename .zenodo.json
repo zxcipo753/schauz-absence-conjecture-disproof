@@ -2,7 +2,7 @@
   "title": "Disproof of Schauz's conjecture on absence indices and exact online edge coloring of Class 2 graphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-10",
   "description": "For every positive absence allowance t and every even d greater than 2t, a d-regular, d-vertex-connected graph on 2d+1 vertices has offline and online absence indices both equal to d+2t+1. This disproves Schauz's Conjecture 2.1. For d greater than 4t, disjoint absence sets at adjacent vertices already force the extra round. The same equality holds at every degree d at least 2t+2 on connected regular 3-chromatic Class 2 graphs of arbitrarily large girth. For prescribed proper vertex colors, explicit total colorings attain sharp lower bounds on the number of vertex colors that must change, with unbounded distance at each fixed odd degree at least seven. Uniquely k-colorable examples obstruct every optimal vertex partition, and a regular three-colorable family needs exactly d+3 total colors when only three colors may appear on vertices.",
   "creators": [
