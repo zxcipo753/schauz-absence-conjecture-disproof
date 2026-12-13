@@ -1,10 +1,10 @@
 {
-  "title": "Disproof of Schauz's conjecture on absence indices and exact online edge coloring of Class 2 graphs",
+  "title": "Tournament scheduling with absences and the cost of changing vertex colors",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-10",
-  "description": "For every positive absence allowance t and every even d greater than 2t, a d-regular, d-vertex-connected graph on 2d+1 vertices has offline and online absence indices both equal to d+2t+1. This disproves Schauz's Conjecture 2.1. For d greater than 4t, disjoint absence sets at adjacent vertices already force the extra round. The same equality holds at every degree d at least 2t+2 on connected regular 3-chromatic Class 2 graphs of arbitrarily large girth. For prescribed proper vertex colors, explicit total colorings attain sharp lower bounds on the number of vertex colors that must change, with unbounded distance at each fixed odd degree at least seven. Uniquely k-colorable examples obstruct every optimal vertex partition, and a regular three-colorable family needs exactly d+3 total colors when only three colors may appear on vertices.",
+  "version": "2.0.0",
+  "publication_date": "2026-12-14",
+  "description": "Each player may miss at most t rounds of a tournament, and each round is a matching. For every positive integer t and every degree d at least 2t+1, we construct connected d-regular 3-chromatic Class 2 graphs of arbitrarily large girth on which d+2t+1 rounds are necessary offline and sufficient even with adaptive online absences, disproving Schauz's Conjecture 2.1 and attaining his Conjecture 3.2. For d at least 4t+1, adjacent players can have disjoint absence sets in the lower bound. At the two odd boundary degrees d=2t+1 and d=4t+1, the obstruction arises from edges joining blocks even though each block separately fits in d+2t rounds. For the canonical prescription with three pairwise disjoint absence sets on joined lobe graphs, a capacitated b-matching gives the exact minimum number of individual absences that must be moved to save the extra round, establishing a sharp transition at d=4t. At t=1, this measures the minimum number of vertex colors that must change to extend a proper vertex coloring to a (d+2)-total coloring. At every fixed degree d at least 5 and arbitrary girth, there are arbitrarily large connected d-regular 3-chromatic Class 2 graphs on which a uniformly random proper vertex coloring from d+2 colors requires linearly many changes with exponentially high probability. Finally, we construct uniquely k-colorable Class 2 families for every k at least 3 that obstruct every optimal vertex partition, derive linear lower bounds on the number of vertex colors used in any (d+2)-total coloring, and prove exact attainment of the matching-capacity edit distance for the regular three-center family at all even d at least 12 and for the grouped k-colorable family at all multiples of six with d at least 14(H+1) via a regular bipartite splitting lemma.",
   "creators": [
     {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485", "affiliations": []},
     {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669", "affiliations": []}
@@ -20,6 +20,15 @@
     "avoiding chromatic index",
     "online edge coloring",
     "kernel-perfect orientation",
+    "capacitated matching",
     "total coloring"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/schauz-absence-conjecture-disproof/releases/tag/v2.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
   ]
 }

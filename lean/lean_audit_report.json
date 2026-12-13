@@ -1,0 +1,538 @@
+{
+  "file_count": 51,
+  "total_lines": 17342,
+  "axioms": {
+    "SchauzAbsence.Audit.verified_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.all_results": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.appendixA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.offline_le_online": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem3a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem3b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem3c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem2_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.prop4_1_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.prop7_1_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma7_1_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.lemma7_1_sharpness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem6_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.transition_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.typical_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem4_deletion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.special_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem4_repair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.cor5_1_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem5_typical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem6_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem6_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.FinalTheorem.theorem6_grouped_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.appendixA_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.appendixA_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.offline_le_online_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.offline_le_online_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma3_1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma3_1_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma3_2_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma3_2_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem1_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma4_1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma4_1_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem2_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem2_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma5_1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma5_1_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3a_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3a_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3b_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3b_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3c_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem3c_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem2_full_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem2_full_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.prop4_1_join_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.prop4_1_join_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.prop7_1_palette_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.prop7_1_palette_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma7_1_split_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma7_1_split_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma7_1_sharpness_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.lemma7_1_sharpness_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_lower_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_lower_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.transition_matching_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.transition_matching_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.typical_count_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.typical_count_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem4_deletion_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem4_deletion_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.special_selection_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.special_selection_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem4_repair_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem4_repair_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.cor5_1_transition_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.cor5_1_transition_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem5_typical_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem5_typical_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_three_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_three_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_sharp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_sharp_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_grouped_lower_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.theorem6_grouped_lower_export": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SchauzAbsence.Audit.all_results_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "export": {
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "bytes": 152214166,
+    "lines": 2877363,
+    "sha256": "d6d66bcb9e9ff9eb3f9985de77fe24a6523f75f4fb0d8f570462adbf18ed70d3",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "SchauzAbsence.Audit.all_results_rfl",
+      "SchauzAbsence.Audit.appendixA_export",
+      "SchauzAbsence.Audit.appendixA_rfl",
+      "SchauzAbsence.Audit.cor5_1_transition_export",
+      "SchauzAbsence.Audit.cor5_1_transition_rfl",
+      "SchauzAbsence.Audit.lemma3_1_export",
+      "SchauzAbsence.Audit.lemma3_1_rfl",
+      "SchauzAbsence.Audit.lemma3_2_export",
+      "SchauzAbsence.Audit.lemma3_2_rfl",
+      "SchauzAbsence.Audit.lemma4_1_export",
+      "SchauzAbsence.Audit.lemma4_1_rfl",
+      "SchauzAbsence.Audit.lemma5_1_export",
+      "SchauzAbsence.Audit.lemma5_1_rfl",
+      "SchauzAbsence.Audit.lemma7_1_sharpness_export",
+      "SchauzAbsence.Audit.lemma7_1_sharpness_rfl",
+      "SchauzAbsence.Audit.lemma7_1_split_export",
+      "SchauzAbsence.Audit.lemma7_1_split_rfl",
+      "SchauzAbsence.Audit.offline_le_online_export",
+      "SchauzAbsence.Audit.offline_le_online_rfl",
+      "SchauzAbsence.Audit.prop4_1_join_export",
+      "SchauzAbsence.Audit.prop4_1_join_rfl",
+      "SchauzAbsence.Audit.prop7_1_palette_export",
+      "SchauzAbsence.Audit.prop7_1_palette_rfl",
+      "SchauzAbsence.Audit.special_selection_export",
+      "SchauzAbsence.Audit.special_selection_rfl",
+      "SchauzAbsence.Audit.theorem1_export",
+      "SchauzAbsence.Audit.theorem1_rfl",
+      "SchauzAbsence.Audit.theorem2_export",
+      "SchauzAbsence.Audit.theorem2_full_export",
+      "SchauzAbsence.Audit.theorem2_full_rfl",
+      "SchauzAbsence.Audit.theorem2_rfl",
+      "SchauzAbsence.Audit.theorem3a_export",
+      "SchauzAbsence.Audit.theorem3a_rfl",
+      "SchauzAbsence.Audit.theorem3b_export",
+      "SchauzAbsence.Audit.theorem3b_rfl",
+      "SchauzAbsence.Audit.theorem3c_export",
+      "SchauzAbsence.Audit.theorem3c_rfl",
+      "SchauzAbsence.Audit.theorem4_deletion_export",
+      "SchauzAbsence.Audit.theorem4_deletion_rfl",
+      "SchauzAbsence.Audit.theorem4_repair_export",
+      "SchauzAbsence.Audit.theorem4_repair_rfl",
+      "SchauzAbsence.Audit.theorem5_typical_export",
+      "SchauzAbsence.Audit.theorem5_typical_rfl",
+      "SchauzAbsence.Audit.theorem6_grouped_lower_export",
+      "SchauzAbsence.Audit.theorem6_grouped_lower_rfl",
+      "SchauzAbsence.Audit.theorem6_lower_export",
+      "SchauzAbsence.Audit.theorem6_lower_rfl",
+      "SchauzAbsence.Audit.theorem6_sharp_export",
+      "SchauzAbsence.Audit.theorem6_sharp_rfl",
+      "SchauzAbsence.Audit.theorem6_three_export",
+      "SchauzAbsence.Audit.theorem6_three_rfl",
+      "SchauzAbsence.Audit.transition_matching_export",
+      "SchauzAbsence.Audit.transition_matching_rfl",
+      "SchauzAbsence.Audit.typical_count_export",
+      "SchauzAbsence.Audit.typical_count_rfl",
+      "SchauzAbsence.Audit.verified_bundle",
+      "SchauzAbsence.FinalTheorem.all_results",
+      "SchauzAbsence.FinalTheorem.appendixA",
+      "SchauzAbsence.FinalTheorem.cor5_1_transition",
+      "SchauzAbsence.FinalTheorem.lemma3_1",
+      "SchauzAbsence.FinalTheorem.lemma3_2",
+      "SchauzAbsence.FinalTheorem.lemma4_1",
+      "SchauzAbsence.FinalTheorem.lemma5_1",
+      "SchauzAbsence.FinalTheorem.lemma7_1_sharpness",
+      "SchauzAbsence.FinalTheorem.lemma7_1_split",
+      "SchauzAbsence.FinalTheorem.offline_le_online",
+      "SchauzAbsence.FinalTheorem.prop4_1_join",
+      "SchauzAbsence.FinalTheorem.prop7_1_palette",
+      "SchauzAbsence.FinalTheorem.special_selection",
+      "SchauzAbsence.FinalTheorem.theorem1",
+      "SchauzAbsence.FinalTheorem.theorem2",
+      "SchauzAbsence.FinalTheorem.theorem2_full",
+      "SchauzAbsence.FinalTheorem.theorem3a",
+      "SchauzAbsence.FinalTheorem.theorem3b",
+      "SchauzAbsence.FinalTheorem.theorem3c",
+      "SchauzAbsence.FinalTheorem.theorem4_deletion",
+      "SchauzAbsence.FinalTheorem.theorem4_repair",
+      "SchauzAbsence.FinalTheorem.theorem5_typical",
+      "SchauzAbsence.FinalTheorem.theorem6_grouped_lower",
+      "SchauzAbsence.FinalTheorem.theorem6_lower",
+      "SchauzAbsence.FinalTheorem.theorem6_sharp",
+      "SchauzAbsence.FinalTheorem.theorem6_three",
+      "SchauzAbsence.FinalTheorem.transition_matching",
+      "SchauzAbsence.FinalTheorem.typical_count"
+    ],
+    "decl_counts": {
+      "inductive": 592,
+      "quot": 4,
+      "def": 5464,
+      "thm": 14921,
+      "axiom": 3,
+      "opaque": 14
+    },
+    "total_exported_decls": 20998
+  },
+  "leanchecker_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
+  "nanoda_bin": "Checked 22264 declarations with no errors",
+  "archive_sha256": "2cafded6fae6c317aa33acf81a078422089d443f789519ccfe1d122ccd7ff4f3",
+  "elapsed_seconds": 133.1
+}

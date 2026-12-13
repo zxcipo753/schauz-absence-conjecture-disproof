@@ -25,48 +25,45 @@ import time
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 MAIN_MODULE = "SchauzAbsence.Audit"
+NUMBERED_RESULTS = (
+    "appendixA", "offline_le_online", "lemma3_1", "lemma3_2", "theorem1",
+    "lemma4_1", "theorem2", "lemma5_1", "theorem3a", "theorem3b", "theorem3c",
+    "theorem2_full",
+    "prop4_1_join",
+    "prop7_1_palette",
+    "lemma7_1_split",
+    "lemma7_1_sharpness",
+    "theorem6_lower",
+    "transition_matching",
+    "typical_count",
+    "theorem4_deletion",
+    "special_selection",
+    "theorem4_repair",
+    "cor5_1_transition",
+    "theorem5_typical",
+    "theorem6_three",
+    "theorem6_sharp",
+    "theorem6_grouped_lower",
+)
 EXPORT_TARGETS = (
     "SchauzAbsence.Audit.verified_bundle",
     "SchauzAbsence.FinalTheorem.all_results",
-    "SchauzAbsence.FinalTheorem.appendixA",
-    "SchauzAbsence.FinalTheorem.offline_le_online",
-    "SchauzAbsence.FinalTheorem.lemma3_1",
-    "SchauzAbsence.FinalTheorem.lemma3_2",
-    "SchauzAbsence.FinalTheorem.theorem1",
-    "SchauzAbsence.FinalTheorem.lemma4_1",
-    "SchauzAbsence.FinalTheorem.theorem2",
-    "SchauzAbsence.FinalTheorem.lemma5_1",
-    "SchauzAbsence.FinalTheorem.theorem3a",
-    "SchauzAbsence.FinalTheorem.theorem3b",
-    "SchauzAbsence.FinalTheorem.theorem3c",
-    "SchauzAbsence.Audit.appendixA_rfl",
-    "SchauzAbsence.Audit.appendixA_export",
-    "SchauzAbsence.Audit.offline_le_online_rfl",
-    "SchauzAbsence.Audit.offline_le_online_export",
-    "SchauzAbsence.Audit.lemma3_1_rfl",
-    "SchauzAbsence.Audit.lemma3_1_export",
-    "SchauzAbsence.Audit.lemma3_2_rfl",
-    "SchauzAbsence.Audit.lemma3_2_export",
-    "SchauzAbsence.Audit.theorem1_rfl",
-    "SchauzAbsence.Audit.theorem1_export",
-    "SchauzAbsence.Audit.lemma4_1_rfl",
-    "SchauzAbsence.Audit.lemma4_1_export",
-    "SchauzAbsence.Audit.theorem2_rfl",
-    "SchauzAbsence.Audit.theorem2_export",
-    "SchauzAbsence.Audit.lemma5_1_rfl",
-    "SchauzAbsence.Audit.lemma5_1_export",
-    "SchauzAbsence.Audit.theorem3a_rfl",
-    "SchauzAbsence.Audit.theorem3a_export",
-    "SchauzAbsence.Audit.theorem3b_rfl",
-    "SchauzAbsence.Audit.theorem3b_export",
-    "SchauzAbsence.Audit.theorem3c_rfl",
-    "SchauzAbsence.Audit.theorem3c_export",
+    *(f"SchauzAbsence.FinalTheorem.{name}" for name in NUMBERED_RESULTS),
+    *(f"SchauzAbsence.Audit.{name}_{kind}" for name in NUMBERED_RESULTS
+      for kind in ("rfl", "export")),
     "SchauzAbsence.Audit.all_results_rfl",
 )
 AXIOM_CHECK_TARGETS = EXPORT_TARGETS
+PINNED_SHA256 = {
+    "lake-manifest.json": "8289cf893f5308f4e4af0dae78204d9482bc28adf4c26c6d87bd1ea90c6264a7",
+    "lakefile.toml": "e5a2030cb3a9e0fcd4ac22ef5ae8bbee49b8222581d068d79acf3e627eb8614a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+}
 FORBIDDEN_PATTERN = re.compile(
-    r"\b(?:sorry|admit|native_decide|sorryAx|unsafe)\b|^\s*axiom\s|@\[(?:implemented_by|extern)\b"
+    r"\b(?:sorry|admit|axiom|native_decide|sorryAx|unsafe|implemented_by|extern)\b"
+    r"|\bset_option\s+linter\s*\."
 )
+HEADER = re.compile(r"\Amodule\s+(?:public import [\w.]+\s+)+@\[expose\] public section\b")
 AXIOM_LINE_RE = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$")
 NO_AXIOM_LINE_RE = re.compile(r"^'([^']+)' does not depend on any axioms$")
 
@@ -105,20 +102,106 @@ def resolve_lake_binaries(root: Path, env: dict[str, str]) -> dict[str, Path]:
     return bins
 
 
+def check_imports(sources: dict[str, str]) -> None:
+    visited: set[str] = set()
+    pending: set[str] = set()
+
+    def visit(module: str) -> None:
+        if module in visited:
+            return
+        if module in pending:
+            raise RuntimeError(f"Cyclic import through {module}")
+        if module not in sources:
+            raise RuntimeError(f"Missing project module: {module}")
+        pending.add(module)
+        for dep in re.findall(r"^public import (SchauzAbsence(?:\.\w+)*)$", sources[module], re.M):
+            visit(dep)
+        pending.remove(module)
+        visited.add(module)
+
+    visit(MAIN_MODULE)
+    orphaned = set(sources) - visited - {"SchauzAbsence"}
+    if orphaned:
+        raise RuntimeError(f"Modules unreachable from {MAIN_MODULE}: {sorted(orphaned)}")
+    if f"public import {MAIN_MODULE}" not in sources["SchauzAbsence"].splitlines():
+        raise RuntimeError("Root module does not import the audit")
+    visit("SchauzAbsence")
+
+
+def check_registration(sources: dict[str, str]) -> None:
+    if len(set(EXPORT_TARGETS)) != len(EXPORT_TARGETS):
+        raise RuntimeError("Duplicate export target")
+    for target in EXPORT_TARGETS:
+        module, name = target.rsplit(".", 1)
+        if len(re.findall(rf"^theorem\s+{re.escape(name)}\s*:", sources[module], re.M)) != 1:
+            raise RuntimeError(f"Missing or duplicated target: {target}")
+    final = sources["SchauzAbsence.FinalTheorem"]
+    spec = sources["SchauzAbsence.SpecGate"]
+    audit = sources[MAIN_MODULE]
+    statements = []
+    for name in NUMBERED_RESULTS:
+        result = re.search(rf"^theorem {name}\s*:\s*(\w+Stmt)(?:\.\{{u\}})?\s*:=\s*@?(\w+)\.{name}\b",
+                           final, re.M)
+        if not result:
+            raise RuntimeError(f"Missing proof export for {name}")
+        statement, provider = result.groups()
+        body = sources.get(f"SchauzAbsence.{provider}", "")
+        if not re.search(rf"^theorem {name}\s*:\s*{statement}\b", body, re.M):
+            raise RuntimeError(f"Missing proof declaration for {provider}.{name}")
+        if not re.search(rf"^def {statement}\s*:\s*Prop\b", spec, re.M):
+            raise RuntimeError(f"Missing statement {statement}")
+        statements.append(statement)
+        # Compare the written statements as well as the declaration names. The full
+        # checker separately asks Lean to elaborate each of these two equalities.
+        raw = spec.split(f"def {statement} : Prop :=", 1)[-1].split("\n\n", 1)[0]
+        expanded = re.sub(r"^\s*by\s+classical\s+exact\s+", "", raw).strip()
+        suffix = ".{u}" if f"{statement}.{{u}}" in result.group() else ""
+        ref = ("@" if suffix else "") + name + suffix
+        typ = statement + suffix
+        expected_gates = {
+            "rfl": f"{typ} = ({expanded}) := rfl",
+            "export": f"({ref} : {typ}) = {ref} := rfl",
+        }
+        for kind, expected in expected_gates.items():
+            gate = audit.split(f"theorem {name}_{kind} :", 1)[-1].split("\n\n", 1)[0]
+            if gate.split() != expected.split():
+                raise RuntimeError(f"Missing or mismatched reflexivity check for {name}_{kind}")
+    conjunction = spec.split("def AllResultsStmt :", 1)[-1].split("\n\n", 1)[0]
+    if re.findall(r"\b\w+Stmt\b", conjunction) != statements:
+        raise RuntimeError("AllResultsStmt is out of sync with the result list")
+    bundle = final.split("theorem all_results :", 1)[-1].split("⟨", 1)[-1].split("⟩", 1)[0]
+    if tuple(re.findall(r"\b\w+\b", bundle.replace(".{u}", ""))) != NUMBERED_RESULTS:
+        raise RuntimeError("The proof bundle is out of sync with the result list")
+    if not re.search(r"^theorem verified_bundle : SpecGate\.AllResultsStmt\.\{u\} := "
+                     r"FinalTheorem\.all_results\.\{u\}$", audit, re.M):
+        raise RuntimeError("The audit does not export the full conjunction")
+
+
 def scan_sources(root: Path) -> tuple[int, int]:
-    files = [root / "SchauzAbsence.lean", *sorted((root / "SchauzAbsence").rglob("*.lean"))]
+    for name, expected in PINNED_SHA256.items():
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+            raise RuntimeError(f"Modified pinned file: {name}")
+    files = sorted(path for path in root.rglob("*.lean")
+                   if not {".git", ".lake"}.intersection(path.relative_to(root).parts))
     total_lines = 0
     hits: list[str] = []
+    sources: dict[str, str] = {}
     for path in files:
         text = path.read_text(encoding="utf-8")
+        if not HEADER.match(text):
+            raise RuntimeError(f"Wrong Lean module header: {path.relative_to(root)}")
         lines = text.splitlines()
         total_lines += len(lines)
+        module = ".".join(path.relative_to(root).with_suffix("").parts)
+        sources[module] = re.sub(r"/-.*?-/", "", re.sub(r"--[^\n]*", "", text), flags=re.S)
         for lineno, line in enumerate(lines, start=1):
-            if FORBIDDEN_PATTERN.search(line):
+            if FORBIDDEN_PATTERN.search(line.partition("--")[0]):
                 hits.append(f"{path.relative_to(root)}:{lineno}: {line.strip()}")
     if hits:
         preview = "\n".join(hits[:20])
         raise RuntimeError(f"Forbidden Lean constructs found ({len(hits)} hits):\n{preview}")
+    check_imports(sources)
+    check_registration(sources)
     return len(files), total_lines
 
 
@@ -249,6 +332,8 @@ def write_gzip_archive(src: Path, dest: Path) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--static-only", action="store_true",
+                        help="Check source hygiene, pins, and target registration without running Lean or Lake")
     parser.add_argument("--skip-build", action="store_true")
     parser.add_argument("--fresh", action="store_true")
     parser.add_argument("--allow-missing-nanoda", action="store_true")
@@ -265,14 +350,19 @@ def main() -> int:
     root = Path(__file__).resolve().parent
     t0 = time.monotonic()
 
-    env = build_base_env()
-    bins = resolve_lake_binaries(root, env)
-    for required in ("lean", "leanexport", "leanchecker"):
-        if required not in bins:
-            raise FileNotFoundError(f"Required Lean binary `{required}` not found in `lake env`")
-
     file_count, total_lines = scan_sources(root)
     print(f"[1/6] Source audit OK: {file_count} files, {total_lines} lines, 0 forbidden constructs", flush=True)
+
+    if args.static_only:
+        print(f"Static checks passed: 0 errors, {len(NUMBERED_RESULTS)} results, "
+              f"{len(EXPORT_TARGETS)} registered targets. No elaboration or kernel checks run.")
+        return 0
+
+    env = build_base_env()
+    bins = resolve_lake_binaries(root, env)
+    for required in ("lean", "leanexport", "leanchecker", "leanchecker-paranoid"):
+        if required not in bins:
+            raise FileNotFoundError(f"Required Lean binary `{required}` not found in `lake env`")
 
     if args.skip_build:
         print("[2/6] Build skipped (--skip-build)", flush=True)
